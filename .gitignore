@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 虚拟环境
+.venv/
+.venv311/
+venv/
+
+# 密钥与本地配置
+.env
+
+# 测试缓存
+.pytest_cache/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+
+# 原始数据（PETBD 受使用许可限制，不进仓库）
+data/raw/

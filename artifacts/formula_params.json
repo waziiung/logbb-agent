@@ -1,0 +1,1072 @@
+{
+  "source": "Supporting Information_18.docx, Table 3 (weights) & Table 12 (intercept)",
+  "intercept": -0.2692300524,
+  "descriptors": {
+    "LIT_TPSA": [
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 0.0,
+          "hi": 26.3,
+          "lo_inclusive": true
+        },
+        "segment_text": "0.0 ≤ x <= 26.3",
+        "weight": 0.4228626987
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 26.3,
+          "hi": 33.95,
+          "lo_inclusive": false
+        },
+        "segment_text": "26.3 < x <= 33.95",
+        "weight": 0.3958141325
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 33.95,
+          "hi": 39.51,
+          "lo_inclusive": false
+        },
+        "segment_text": "33.95 < x <= 39.51",
+        "weight": 0.2606645461
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 39.51,
+          "hi": 45.150000000000006,
+          "lo_inclusive": false
+        },
+        "segment_text": "39.51 < x <= 45.150000000000006",
+        "weight": 0.1489002085
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 45.150000000000006,
+          "hi": 49.77,
+          "lo_inclusive": false
+        },
+        "segment_text": "45.150000000000006 < x <= 49.77",
+        "weight": 0.0963287566
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 49.77,
+          "hi": 57.39,
+          "lo_inclusive": false
+        },
+        "segment_text": "49.77 < x <= 57.39",
+        "weight": -0.3084476505
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 57.39,
+          "hi": 63.04499999999999,
+          "lo_inclusive": false
+        },
+        "segment_text": "57.39 < x <= 63.04499999999999",
+        "weight": -0.3350894604
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 63.04499999999999,
+          "hi": 65.92333333333332,
+          "lo_inclusive": false
+        },
+        "segment_text": "63.04499999999999 < x <= 65.92333333333332",
+        "weight": 0.1225656633
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 65.92333333333332,
+          "hi": 78.5875,
+          "lo_inclusive": false
+        },
+        "segment_text": "65.92333333333332 < x <= 78.5875",
+        "weight": -0.1576439779
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 78.5875,
+          "hi": 90.15,
+          "lo_inclusive": false
+        },
+        "segment_text": "78.5875 < x <= 90.15",
+        "weight": 0.2800541829
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 90.15,
+          "hi": 108.2833333333333,
+          "lo_inclusive": false
+        },
+        "segment_text": "90.15 < x <= 108.2833333333333",
+        "weight": -0.3984854818
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 108.2833333333333,
+          "hi": 519.3799999999999,
+          "lo_inclusive": false
+        },
+        "segment_text": "108.2833333333333 < x <= 519.3799999999999",
+        "weight": -0.527523618
+      },
+      {
+        "segment": {
+          "kind": "missing"
+        },
+        "segment_text": "missing or outside training range",
+        "weight": 0.0
+      }
+    ],
+    "MDEO-11": [
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 0.0909090909090909,
+          "hi": 0.1249999999999999,
+          "lo_inclusive": true
+        },
+        "segment_text": "0.0909090909090909 ≤ x <= 0.1249999999999999",
+        "weight": 0.1906433777
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 0.1249999999999999,
+          "hi": 0.4999999999999999,
+          "lo_inclusive": false
+        },
+        "segment_text": "0.1249999999999999 < x <= 0.4999999999999999",
+        "weight": -0.2364803818
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 0.4999999999999999,
+          "hi": 0.5984084805885755,
+          "lo_inclusive": false
+        },
+        "segment_text": "0.4999999999999999 < x <= 0.5984084805885755",
+        "weight": -0.8138631353
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 0.5984084805885755,
+          "hi": 1.2804902574870265,
+          "lo_inclusive": false
+        },
+        "segment_text": "0.5984084805885755 < x <= 1.2804902574870265",
+        "weight": 0.0012294286
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 1.2804902574870265,
+          "hi": 8.864032086420226,
+          "lo_inclusive": false
+        },
+        "segment_text": "1.2804902574870265 < x <= 8.864032086420226",
+        "weight": 0.5158721737
+      },
+      {
+        "segment": {
+          "kind": "missing"
+        },
+        "segment_text": "missing or outside training range",
+        "weight": 0.3425985371
+      }
+    ],
+    "LIT_SMR_VSA1": [
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 0.0,
+          "hi": 4.736862953800049,
+          "lo_inclusive": true
+        },
+        "segment_text": "0.0 ≤ x <= 4.736862953800049",
+        "weight": -0.2239250801
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 4.736862953800049,
+          "hi": 9.184952231746642,
+          "lo_inclusive": false
+        },
+        "segment_text": "4.736862953800049 < x <= 9.184952231746642",
+        "weight": 0.5658471387
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 9.184952231746642,
+          "hi": 9.53140013787187,
+          "lo_inclusive": false
+        },
+        "segment_text": "9.184952231746642 < x <= 9.53140013787187",
+        "weight": -0.0666201869
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 9.53140013787187,
+          "hi": 13.92181518554669,
+          "lo_inclusive": false
+        },
+        "segment_text": "9.53140013787187 < x <= 13.92181518554669",
+        "weight": -0.0096135954
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 13.92181518554669,
+          "hi": 14.291479626587348,
+          "lo_inclusive": false
+        },
+        "segment_text": "13.92181518554669 < x <= 14.291479626587348",
+        "weight": -0.0330389364
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 14.291479626587348,
+          "hi": 18.63014282324644,
+          "lo_inclusive": false
+        },
+        "segment_text": "14.291479626587348 < x <= 18.63014282324644",
+        "weight": -0.2362679958
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 18.63014282324644,
+          "hi": 19.028342580387395,
+          "lo_inclusive": false
+        },
+        "segment_text": "18.63014282324644 < x <= 19.028342580387395",
+        "weight": 0.1657460546
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 19.028342580387395,
+          "hi": 22.14750567053322,
+          "lo_inclusive": false
+        },
+        "segment_text": "19.028342580387395 < x <= 22.14750567053322",
+        "weight": 0.0820097997
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 22.14750567053322,
+          "hi": 24.188674783013973,
+          "lo_inclusive": false
+        },
+        "segment_text": "22.14750567053322 < x <= 24.188674783013973",
+        "weight": -0.1097332358
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 24.188674783013973,
+          "hi": 31.98581970658516,
+          "lo_inclusive": false
+        },
+        "segment_text": "24.188674783013973 < x <= 31.98581970658516",
+        "weight": 0.0868092815
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 31.98581970658516,
+          "hi": 90.28403593186732,
+          "lo_inclusive": false
+        },
+        "segment_text": "31.98581970658516 < x <= 90.28403593186732",
+        "weight": -0.2212132441
+      },
+      {
+        "segment": {
+          "kind": "missing"
+        },
+        "segment_text": "missing or outside training range",
+        "weight": -0.0
+      }
+    ],
+    "BCUTare-1l": [
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 1.9695299406175144,
+          "hi": 2.1511597847786965,
+          "lo_inclusive": true
+        },
+        "segment_text": "1.9695299406175144 ≤ x <= 2.1511597847786965",
+        "weight": -0.6216672129
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 2.1511597847786965,
+          "hi": 2.169560339758015,
+          "lo_inclusive": false
+        },
+        "segment_text": "2.1511597847786965 < x <= 2.169560339758015",
+        "weight": -0.2397035047
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 2.169560339758015,
+          "hi": 2.1767443497337737,
+          "lo_inclusive": false
+        },
+        "segment_text": "2.169560339758015 < x <= 2.1767443497337737",
+        "weight": -0.0078049044
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 2.1767443497337737,
+          "hi": 2.182193110135318,
+          "lo_inclusive": false
+        },
+        "segment_text": "2.1767443497337737 < x <= 2.182193110135318",
+        "weight": 0.0336557411
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 2.182193110135318,
+          "hi": 2.185609045272512,
+          "lo_inclusive": false
+        },
+        "segment_text": "2.182193110135318 < x <= 2.185609045272512",
+        "weight": 0.0313534795
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 2.185609045272512,
+          "hi": 2.1884229481310977,
+          "lo_inclusive": false
+        },
+        "segment_text": "2.185609045272512 < x <= 2.1884229481310977",
+        "weight": 0.0882927495
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 2.1884229481310977,
+          "hi": 2.191932772846483,
+          "lo_inclusive": false
+        },
+        "segment_text": "2.1884229481310977 < x <= 2.191932772846483",
+        "weight": 0.1719780719
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 2.191932772846483,
+          "hi": 2.192993267085018,
+          "lo_inclusive": false
+        },
+        "segment_text": "2.191932772846483 < x <= 2.192993267085018",
+        "weight": 0.4505893446
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 2.192993267085018,
+          "hi": 2.2150311830261082,
+          "lo_inclusive": false
+        },
+        "segment_text": "2.192993267085018 < x <= 2.2150311830261082",
+        "weight": 0.0234585029
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 2.2150311830261082,
+          "hi": 2.284777699193041,
+          "lo_inclusive": false
+        },
+        "segment_text": "2.2150311830261082 < x <= 2.284777699193041",
+        "weight": 0.0750140561
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 2.284777699193041,
+          "hi": 2.308124131733769,
+          "lo_inclusive": false
+        },
+        "segment_text": "2.284777699193041 < x <= 2.308124131733769",
+        "weight": -0.1404584068
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 2.308124131733769,
+          "hi": 2.391141741829846,
+          "lo_inclusive": false
+        },
+        "segment_text": "2.308124131733769 < x <= 2.391141741829846",
+        "weight": 0.2555849818
+      },
+      {
+        "segment": {
+          "kind": "missing"
+        },
+        "segment_text": "missing or outside training range",
+        "weight": -0.1202928987
+      }
+    ],
+    "LIT_PEOE_VSA8": [
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 0.0,
+          "hi": 5.565060331425707,
+          "lo_inclusive": true
+        },
+        "segment_text": "0.0 ≤ x <= 5.565060331425707",
+        "weight": -0.1622224666
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 5.565060331425707,
+          "hi": 6.4208216229260096,
+          "lo_inclusive": false
+        },
+        "segment_text": "5.565060331425707 < x <= 6.4208216229260096",
+        "weight": -0.127481339
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 6.4208216229260096,
+          "hi": 10.600523039630108,
+          "lo_inclusive": false
+        },
+        "segment_text": "6.4208216229260096 < x <= 10.600523039630108",
+        "weight": 0.3594082687
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 10.600523039630108,
+          "hi": 12.735058257360752,
+          "lo_inclusive": false
+        },
+        "segment_text": "10.600523039630108 < x <= 12.735058257360752",
+        "weight": -0.3460813991
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 12.735058257360752,
+          "hi": 17.4591109677039,
+          "lo_inclusive": false
+        },
+        "segment_text": "12.735058257360752 < x <= 17.4591109677039",
+        "weight": -0.1228236297
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 17.4591109677039,
+          "hi": 19.15969588371629,
+          "lo_inclusive": false
+        },
+        "segment_text": "17.4591109677039 < x <= 19.15969588371629",
+        "weight": -0.2481149101
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 19.15969588371629,
+          "hi": 23.02422101819864,
+          "lo_inclusive": false
+        },
+        "segment_text": "19.15969588371629 < x <= 23.02422101819864",
+        "weight": -0.0644090433
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 23.02422101819864,
+          "hi": 25.645126351139048,
+          "lo_inclusive": false
+        },
+        "segment_text": "23.02422101819864 < x <= 25.645126351139048",
+        "weight": 0.0604436266
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 25.645126351139048,
+          "hi": 30.099394142449672,
+          "lo_inclusive": false
+        },
+        "segment_text": "25.645126351139048 < x <= 30.099394142449672",
+        "weight": 0.378816849
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 30.099394142449672,
+          "hi": 36.073378993360606,
+          "lo_inclusive": false
+        },
+        "segment_text": "30.099394142449672 < x <= 36.073378993360606",
+        "weight": 0.3382976981
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 36.073378993360606,
+          "hi": 71.81548059571921,
+          "lo_inclusive": false
+        },
+        "segment_text": "36.073378993360606 < x <= 71.81548059571921",
+        "weight": -0.0658336546
+      },
+      {
+        "segment": {
+          "kind": "missing"
+        },
+        "segment_text": "missing or outside training range",
+        "weight": -0.0
+      }
+    ],
+    "MATS1se": [
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": -0.4491116344840571,
+          "hi": -0.17772453524127949,
+          "lo_inclusive": true
+        },
+        "segment_text": "-0.4491116344840571 ≤ x <= -0.17772453524127949",
+        "weight": -0.1025858509
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": -0.17772453524127949,
+          "hi": -0.12948357344741715,
+          "lo_inclusive": false
+        },
+        "segment_text": "-0.17772453524127949 < x <= -0.12948357344741715",
+        "weight": -0.205857341
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": -0.12948357344741715,
+          "hi": -0.0854684966102867,
+          "lo_inclusive": false
+        },
+        "segment_text": "-0.12948357344741715 < x <= -0.0854684966102867",
+        "weight": -0.1558890105
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": -0.0854684966102867,
+          "hi": -0.05826756505430897,
+          "lo_inclusive": false
+        },
+        "segment_text": "-0.0854684966102867 < x <= -0.05826756505430897",
+        "weight": -0.1277329091
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": -0.05826756505430897,
+          "hi": -0.04674259613945363,
+          "lo_inclusive": false
+        },
+        "segment_text": "-0.05826756505430897 < x <= -0.04674259613945363",
+        "weight": -0.1975237076
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": -0.04674259613945363,
+          "hi": -0.034002358236718794,
+          "lo_inclusive": false
+        },
+        "segment_text": "-0.04674259613945363 < x <= -0.034002358236718794",
+        "weight": 0.3427098635
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": -0.034002358236718794,
+          "hi": -0.02720434513944151,
+          "lo_inclusive": false
+        },
+        "segment_text": "-0.034002358236718794 < x <= -0.02720434513944151",
+        "weight": -0.0799302629
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": -0.02720434513944151,
+          "hi": -0.020194283583943505,
+          "lo_inclusive": false
+        },
+        "segment_text": "-0.02720434513944151 < x <= -0.020194283583943505",
+        "weight": 0.0931809208
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": -0.020194283583943505,
+          "hi": -0.0055195496485373,
+          "lo_inclusive": false
+        },
+        "segment_text": "-0.020194283583943505 < x <= -0.0055195496485373",
+        "weight": 0.3603419762
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": -0.0055195496485373,
+          "hi": 0.0058765450648296975,
+          "lo_inclusive": false
+        },
+        "segment_text": "-0.0055195496485373 < x <= 0.0058765450648296975",
+        "weight": 0.2873928076
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 0.0058765450648296975,
+          "hi": 0.033949396023415214,
+          "lo_inclusive": false
+        },
+        "segment_text": "0.0058765450648296975 < x <= 0.033949396023415214",
+        "weight": -0.1487682723
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 0.033949396023415214,
+          "hi": 0.1971812300785163,
+          "lo_inclusive": false
+        },
+        "segment_text": "0.033949396023415214 < x <= 0.1971812300785163",
+        "weight": -0.0653382138
+      },
+      {
+        "segment": {
+          "kind": "missing"
+        },
+        "segment_text": "missing or outside training range",
+        "weight": -0.0
+      }
+    ],
+    "LIT_SMR_VSA5": [
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 0.0,
+          "hi": 6.103966387748303,
+          "lo_inclusive": true
+        },
+        "segment_text": "0.0 ≤ x <= 6.103966387748303",
+        "weight": -0.3629481697
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 6.103966387748303,
+          "hi": 11.959746875309357,
+          "lo_inclusive": false
+        },
+        "segment_text": "6.103966387748303 < x <= 11.959746875309357",
+        "weight": -0.1150061119
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 11.959746875309357,
+          "hi": 13.095412595200916,
+          "lo_inclusive": false
+        },
+        "segment_text": "11.959746875309357 < x <= 13.095412595200916",
+        "weight": -0.169412675
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 13.095412595200916,
+          "hi": 18.88348407499998,
+          "lo_inclusive": false
+        },
+        "segment_text": "13.095412595200916 < x <= 18.88348407499998",
+        "weight": 0.0711755177
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 18.88348407499998,
+          "hi": 20.33026341380054,
+          "lo_inclusive": false
+        },
+        "segment_text": "18.88348407499998 < x <= 20.33026341380054",
+        "weight": 0.109806967
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 20.33026341380054,
+          "hi": 25.807221274690605,
+          "lo_inclusive": false
+        },
+        "segment_text": "20.33026341380054 < x <= 25.807221274690605",
+        "weight": -0.1002572215
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 25.807221274690605,
+          "hi": 31.725127320852,
+          "lo_inclusive": false
+        },
+        "segment_text": "25.807221274690605 < x <= 31.725127320852",
+        "weight": 0.398927273
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 31.725127320852,
+          "hi": 38.524929737556064,
+          "lo_inclusive": false
+        },
+        "segment_text": "31.725127320852 < x <= 38.524929737556064",
+        "weight": 0.3868534891
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 38.524929737556064,
+          "hi": 56.38919414540396,
+          "lo_inclusive": false
+        },
+        "segment_text": "38.524929737556064 < x <= 56.38919414540396",
+        "weight": 0.0490311698
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 56.38919414540396,
+          "hi": 69.82834530142537,
+          "lo_inclusive": false
+        },
+        "segment_text": "56.38919414540396 < x <= 69.82834530142537",
+        "weight": -0.2631285393
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 69.82834530142537,
+          "hi": 220.86996319542533,
+          "lo_inclusive": false
+        },
+        "segment_text": "69.82834530142537 < x <= 220.86996319542533",
+        "weight": -0.0050416992
+      },
+      {
+        "segment": {
+          "kind": "missing"
+        },
+        "segment_text": "missing or outside training range",
+        "weight": 0.0
+      }
+    ],
+    "LIT_HalogenCount": [
+      {
+        "segment": {
+          "kind": "discrete",
+          "value": 0
+        },
+        "segment_text": "= 0",
+        "weight": 0.01297501
+      },
+      {
+        "segment": {
+          "kind": "discrete",
+          "value": 1
+        },
+        "segment_text": "= 1",
+        "weight": -0.01646146
+      },
+      {
+        "segment": {
+          "kind": "discrete",
+          "value": 2
+        },
+        "segment_text": "= 2",
+        "weight": 0.2937496018
+      },
+      {
+        "segment": {
+          "kind": "discrete",
+          "value": 3
+        },
+        "segment_text": "= 3",
+        "weight": -0.3332974397
+      },
+      {
+        "segment": {
+          "kind": "discrete",
+          "value": 4
+        },
+        "segment_text": "= 4",
+        "weight": 0.2605913641
+      },
+      {
+        "segment": {
+          "kind": "discrete",
+          "value": 5
+        },
+        "segment_text": "= 5",
+        "weight": 0.0598575905
+      },
+      {
+        "segment": {
+          "kind": "discrete",
+          "value": 6
+        },
+        "segment_text": "= 6",
+        "weight": -0.2774146667
+      },
+      {
+        "segment": {
+          "kind": "missing"
+        },
+        "segment_text": "missing or outside training range",
+        "weight": -0.0
+      }
+    ],
+    "Xp-0dv": [
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 2.2393916308822805,
+          "hi": 6.168925272607599,
+          "lo_inclusive": true
+        },
+        "segment_text": "2.2393916308822805 ≤ x <= 6.168925272607599",
+        "weight": 0.0011350897
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 6.168925272607599,
+          "hi": 8.284280344258011,
+          "lo_inclusive": false
+        },
+        "segment_text": "6.168925272607599 < x <= 8.284280344258011",
+        "weight": -0.0974293529
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 8.284280344258011,
+          "hi": 9.992574904037388,
+          "lo_inclusive": false
+        },
+        "segment_text": "8.284280344258011 < x <= 9.992574904037388",
+        "weight": -0.0230063045
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 9.992574904037388,
+          "hi": 11.87583187460433,
+          "lo_inclusive": false
+        },
+        "segment_text": "9.992574904037388 < x <= 11.87583187460433",
+        "weight": -0.0387295027
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 11.87583187460433,
+          "hi": 13.050899125239326,
+          "lo_inclusive": false
+        },
+        "segment_text": "11.87583187460433 < x <= 13.050899125239326",
+        "weight": -0.2205556914
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 13.050899125239326,
+          "hi": 14.050183941808196,
+          "lo_inclusive": false
+        },
+        "segment_text": "13.050899125239326 < x <= 14.050183941808196",
+        "weight": -0.027899219
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 14.050183941808196,
+          "hi": 14.83955332804934,
+          "lo_inclusive": false
+        },
+        "segment_text": "14.050183941808196 < x <= 14.83955332804934",
+        "weight": 0.1525918141
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 14.83955332804934,
+          "hi": 15.723285047338209,
+          "lo_inclusive": false
+        },
+        "segment_text": "14.83955332804934 < x <= 15.723285047338209",
+        "weight": 0.4009928038
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 15.723285047338209,
+          "hi": 16.752426226154377,
+          "lo_inclusive": false
+        },
+        "segment_text": "15.723285047338209 < x <= 16.752426226154377",
+        "weight": -0.081921097
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 16.752426226154377,
+          "hi": 17.93440356851067,
+          "lo_inclusive": false
+        },
+        "segment_text": "16.752426226154377 < x <= 17.93440356851067",
+        "weight": 0.3542027128
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 17.93440356851067,
+          "hi": 20.824957138458004,
+          "lo_inclusive": false
+        },
+        "segment_text": "17.93440356851067 < x <= 20.824957138458004",
+        "weight": -0.1759180169
+      },
+      {
+        "segment": {
+          "kind": "interval",
+          "lo": 20.824957138458004,
+          "hi": 67.68750293086335,
+          "lo_inclusive": false
+        },
+        "segment_text": "20.824957138458004 < x <= 67.68750293086335",
+        "weight": -0.197206709
+      },
+      {
+        "segment": {
+          "kind": "missing"
+        },
+        "segment_text": "missing or outside training range",
+        "weight": -0.0462565269
+      }
+    ],
+    "LIT_NumAliphaticCarbocycles": [
+      {
+        "segment": {
+          "kind": "discrete",
+          "value": 0
+        },
+        "segment_text": "= 0",
+        "weight": -0.1456705654
+      },
+      {
+        "segment": {
+          "kind": "discrete",
+          "value": 1
+        },
+        "segment_text": "= 1",
+        "weight": -0.1652020462
+      },
+      {
+        "segment": {
+          "kind": "discrete",
+          "value": 2
+        },
+        "segment_text": "= 2",
+        "weight": 0.2347088409
+      },
+      {
+        "segment": {
+          "kind": "discrete",
+          "value": 3
+        },
+        "segment_text": "= 3",
+        "weight": -0.2536103878
+      },
+      {
+        "segment": {
+          "kind": "discrete",
+          "value": 4
+        },
+        "segment_text": "= 4",
+        "weight": 0.2243996955
+      },
+      {
+        "segment": {
+          "kind": "discrete",
+          "value": 5
+        },
+        "segment_text": "= 5",
+        "weight": 0.1053744629
+      },
+      {
+        "segment": {
+          "kind": "missing"
+        },
+        "segment_text": "missing or outside training range",
+        "weight": 0.0
+      }
+    ]
+  },
+  "descriptor_order": [
+    "LIT_TPSA",
+    "MDEO-11",
+    "LIT_SMR_VSA1",
+    "BCUTare-1l",
+    "LIT_PEOE_VSA8",
+    "MATS1se",
+    "LIT_SMR_VSA5",
+    "LIT_HalogenCount",
+    "Xp-0dv",
+    "LIT_NumAliphaticCarbocycles"
+  ]
+}
