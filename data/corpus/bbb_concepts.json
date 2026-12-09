@@ -1,0 +1,72 @@
+[
+  {
+    "id": "C01",
+    "title": "logBB 定义与判读",
+    "text": "logBB 是脑组织与血浆中药物浓度比值的对数，logBB=log(C_brain/C_blood)。logBB 大于 0 表示脑内浓度高于血浆，更易透过血脑屏障；logBB 小于 -1 通常被认为脑渗透较弱。PET 示踪剂需要适度的脑渗透以获得足够的脑内信号。",
+    "source": "药代动力学通用定义；本项目论文 Supporting Information",
+    "tags": ["logBB", "血脑屏障", "渗透", "PET", "定义"]
+  },
+  {
+    "id": "C02",
+    "title": "TPSA（拓扑极性表面积）与 BBB",
+    "text": "TPSA 是分子中极性原子（主要是氮、氧及其相连的氢）贡献的极性表面积总和。TPSA 越高，分子形成氢键的能力越强，被动扩散穿过血脑屏障脂质膜越困难。中枢神经系统药物通常要求 TPSA 较低（经验阈值约小于 90 平方埃）。在本项目中对应描述符 LIT_TPSA。",
+    "source": "Lipinski 等类药性规则；Ertl 等 TPSA 定义；本项目论文 Supporting Information 表1",
+    "tags": ["TPSA", "LIT_TPSA", "极性表面积", "氢键", "渗透", "90"]
+  },
+  {
+    "id": "C03",
+    "title": "SMR_VSA 与 PEOE_VSA（电荷与折射率分箱表面积）",
+    "text": "VSA（Van der Waals Surface Approximation）类描述符把原子按某个性质分箱，累加各箱中范德华表面积。SMR_VSA 按摩尔折射率分箱，反映极化性；PEOE_VSA 按 Gasteiger 部分电荷分箱，反映电荷分布与疏水性。这些描述符常用于预测分子的膜通透性与分布系数。本项目使用 LIT_SMR_VSA1、LIT_SMR_VSA5、LIT_PEOE_VSA8。",
+    "source": "Labute 的 VSA 描述符定义；RDKit MolSurf 模块说明；本项目论文 Supporting Information 表1",
+    "tags": ["SMR_VSA", "PEOE_VSA", "LIT_SMR_VSA1", "LIT_SMR_VSA5", "LIT_PEOE_VSA8", "电荷", "极化", "疏水"]
+  },
+  {
+    "id": "C04",
+    "title": "BCUT 描述符（Burden 特征值）",
+    "text": "BCUT 描述符把原子性质（如原子电荷、折射率）编码进连接矩阵并求其特征值，反映分子的拓扑与电性分布特征。名称中的数字表示所取的特征值序号（如 1l 表示最低特征值之一）。BCUT 类描述符被广泛用于 QSAR 建模与化合物相似性分析。本项目对应 BCUTare-1l。",
+    "source": "Pearlman 等 BCUT 描述符原始文献；RDKit/Mordred 实现说明；本项目论文 Supporting Information 表1",
+    "tags": ["BCUT", "BCUTare-1l", "特征值", "拓扑", "相似性", "QSAR"]
+  },
+  {
+    "id": "C05",
+    "title": "MATS 与自相关描述符",
+    "text": "MATS（Moran Autocorrelation）是自相关描述符的一种，衡量分子图中相隔特定拓扑距离（lag）的原子对在某种性质（如电负性 se）上的相似性。MATS1se 表示 lag=1、按 Sanderson 电负性加权的 Moran 自相关，反映相邻原子的电性分布模式。自相关描述符是 2D-QSAR 的常用特征。",
+    "source": "Todeschini & Consonni《Molecular Descriptors for Chemoinformatics》；Mordred 文档；本项目论文 Supporting Information 表1",
+    "tags": ["MATS", "MATS1se", "自相关", "Moran", "电负性", "2D-QSAR"]
+  },
+  {
+    "id": "C06",
+    "title": "MDEO（分子距离边）与卤素/环系计数描述符",
+    "text": "MDEO（Molecular Distance Edge）描述符刻画特定类型原子对之间的拓扑距离分布，MDEO-11 是其中一个分量。HalogenCount 统计分子中卤素原子（F/Cl/Br/I）的个数，卤素取代会影响脂溶性与代谢稳定性。NumAliphaticCarbocycles 统计脂肪族碳环数目，反映分子的环系刚性。这些计数型描述符均可由 RDKit/Mordred 直接计算。",
+    "source": "Mordred 描述符文档；RDKit Descriptors 模块说明；本项目论文 Supporting Information 表1",
+    "tags": ["MDEO", "MDEO-11", "HalogenCount", "LIT_HalogenCount", "NumAliphaticCarbocycles", "LIT_NumAliphaticCarbocycles", "卤素", "碳环", "计数"]
+  },
+  {
+    "id": "C07",
+    "title": "Xp-0dv（拓扑路径复杂度描述符）",
+    "text": "Xp-0dv 属于 Mordred 中的拓扑路径类描述符，基于分子图的路径计数并采用价态（dv，degree valence）加权，反映分子的拓扑复杂度与分支程度。分子复杂度与柔性和渗透性相关，是 QSAR 建模中常见的结构特征。",
+    "source": "Todeschini & Consonni《Molecular Descriptors for Chemoinformatics》；Mordred 文档；本项目论文 Supporting Information 表1",
+    "tags": ["Xp-0dv", "路径", "拓扑", "复杂度", "价态", "Mordred"]
+  },
+  {
+    "id": "C08",
+    "title": "适用域（Applicability Domain）与 Williams 图",
+    "text": "适用域用于判断一个新化合物是否落在模型训练数据的化学空间内。常用 Williams 图以杠杆值 h 为横轴、标准化残差为纵轴，警戒线 h*=3p/n（p 为描述符数加一，n 为训练集样本数）。当 h 大于 h* 时，分子结构显著偏离训练集，模型预测的外推可靠性低，应谨慎解读而非强行给出结论。本项目论文报告的 h* 为 0.0829。",
+    "source": "Netzeva 等关于 QSAR 适用域的综述；本项目论文 Supporting Information 表16",
+    "tags": ["适用域", "applicability domain", "Williams", "杠杆", "leverage", "h*", "外推", "0.0829"]
+  },
+  {
+    "id": "C09",
+    "title": "可解释闭式公式与分段加性模型",
+    "text": "本项目采用的分段加性闭式公式把每个描述符的取值划入若干区间，每个区间对应一个权重，最终预测等于截距加上各描述符所在区间权重之和。这种形式的优点是透明、可手算复核：每个描述符对最终 logBB 的贡献都可以单独列出并解释。模型在测试集上的 R² 为 0.486。",
+    "source": "本项目论文方法与结果章节；Supporting Information 表3（109 个分段权重）",
+    "tags": ["闭式公式", "可解释", "分段", "加性模型", "权重", "手算", "R²", "0.486"]
+  },
+  {
+    "id": "C10",
+    "title": "为什么数值必须由确定性工具计算",
+    "text": "大语言模型擅长理解自然语言与生成解释文本，但在精确数值计算上会产生幻觉：直接询问 logBB 时，模型可能凭语言先验编造看似合理但错误的具体数字。因此本项目把数值计算完全交给确定性的 Python 公式引擎，LLM 只负责解析输入与把已经算好的结构化结果翻译成人话，从而做到数值零幻觉。对照实验中裸 LLM 直答的平均绝对误差约 0.795。",
+    "source": "本项目 A/B 对照实验（scripts/ab_baseline.py）；LLM 数值幻觉相关研究背景",
+    "tags": ["幻觉", "零幻觉", "确定性", "LLM", "数值", "对照实验", "0.795"]
+  }
+]

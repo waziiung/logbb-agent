@@ -25,6 +25,9 @@ flowchart TD
     A --> E["⑥ explainer ★<br/>LLM 生成解读"]
     E --> O(["输出<br/>logBB + 域内/域外 + 逐描述符贡献"])
 
+    R["RAG 证据层<br/>BM25 检索语料"] -. "仅附文字，不改数值" .-> E
+    C[("data/corpus/<br/>概念与文献片段")] --> R
+
     subgraph det ["确定性层 — 零 LLM、零网络调用"]
         D
         F
@@ -35,13 +38,20 @@ flowchart TD
         E
     end
 
+    subgraph ev ["证据层 — 旁路增强"]
+        R
+        C
+    end
+
     classDef detbox fill:#E8F2FA,stroke:#0072B2,stroke-width:1.5px,color:#1a1a1a
     classDef llmbox fill:#FDF2E3,stroke:#E69F00,stroke-width:1.5px,color:#1a1a1a
+    classDef evbox fill:#E9F5EC,stroke:#009E73,stroke-width:1.5px,color:#1a1a1a
     class D,F,A detbox
     class E llmbox
+    class R,C evbox
 ```
 
-红线：**数值只在确定性层产生**。`tools/` 下所有模块不 import 任何 LLM 库，可脱离 API 独立测试。
+两条红线：**数值只在确定性层产生**；**RAG 只提供文字证据，绝不进入公式**。`tools/` 不 import 任何 LLM 库；`rag/` 不被 `tools/` 引用——二者可独立测试。
 
 ## 安装
 
@@ -56,11 +66,14 @@ source .venv311/bin/activate      # Windows: .venv311\Scripts\activate
 pip install "numpy==1.26.4" "pandas==2.1.4" "networkx<3" \
     mordred rdkit six requests python-dotenv openai pytest
 
-# 3. 可选：启用 LLM 解读
+# 3. 可选：FastAPI 服务 + RAG 证据层
+pip install fastapi uvicorn rank_bm25 httpx
+
+# 4. 可选：启用 LLM 解读
 cp .env.example .env              # 填入 OpenAI 兼容端点
 ```
 
-不填 `.env` 也能跑，解读自动走模板。
+不填 `.env` 也能跑，解读自动走模板；不装第 3 步的依赖，CLI 预测与测试照常工作（API/RAG 是其上层可选能力）。
 
 ## 运行示例
 
@@ -147,6 +160,35 @@ python -m logbb_agent.cli "caffeine" --json
 }
 ```
 
+**⑤ RAG 证据层（三个场景）**
+
+```bash
+# 术语问答：只检索概念定义，不走预测
+python -m logbb_agent.cli "TPSA 是什么" --term
+
+# 预测 + 文献证据附注（证据不参与数值计算）
+python -m logbb_agent.cli "NC(Cc1ccccc1CF)C(=O)O" --rag
+```
+
+域外化合物会自动附加「适用域与 Williams 图」的背景片段，解释为什么超分布时可靠性低。检索用 BM25，零 API 消耗；术语问答有确定性守门，无关问题不会被硬塞答案。
+
+**⑥ HTTP 服务（FastAPI）**
+
+```bash
+uvicorn logbb_agent.api.app:app --host 127.0.0.1 --port 8000
+# 打开 http://127.0.0.1:8000/docs 查看自动生成的 Swagger 文档
+```
+
+```bash
+curl http://127.0.0.1:8000/health
+curl "http://127.0.0.1:8000/term?q=TPSA"
+curl -X POST http://127.0.0.1:8000/predict \
+  -H "Content-Type: application/json" \
+  -d '{"molecule":"aspirin 能过血脑屏障吗","use_llm":true,"use_rag":true}'
+```
+
+端点：`GET /health`、`GET /descriptors`、`GET /term`、`POST /predict`、`POST /predict/batch`。
+
 ## 项目结构
 
 ```
@@ -154,7 +196,8 @@ logbb-agent/
 ├── artifacts/formula_params.json      # 109 个分段权重 + 截距（SI 表3 提取）
 ├── data/
 │   ├── golden_cases.csv               # 86 个测试集化合物（SI 表9/10/11）
-│   └── hand_calculation_example.json  # 手算验证样例（SI 表12）
+│   ├── hand_calculation_example.json  # 手算验证样例（SI 表12）
+│   └── corpus/bbb_concepts.json       # RAG 语料：10 个概念条目（可插拔）
 ├── scripts/
 │   ├── extract_params.py              # 从 SI docx 重新生成参数
 │   ├── verify_faithfulness.py         # LLM 解读的数字忠实度校验（零幻觉量化）
@@ -170,10 +213,17 @@ logbb-agent/
 │   │   ├── parser.py                  # 输入解析（确定性）
 │   │   ├── orchestrator.py            # 工具串联
 │   │   └── explainer.py               # ★ 唯一调用 LLM 的模块
+│   ├── rag/                           # 证据层（旁路，不碰数值）
+│   │   ├── ingest.py                  # 语料加载（data/corpus/*.json）
+│   │   ├── retriever.py              # BM25 检索（零 API 消耗）
+│   │   └── enrich.py                 # 三场景封装 + 术语守门
+│   ├── api/app.py                     # FastAPI：/health /predict /term /batch
 │   └── cli.py                         # 命令行入口
 └── tests/
     ├── test_formula.py                # 公式数值验证（不依赖 rdkit）
-    └── test_pipeline.py               # 端到端：SMILES → 描述符 → logBB
+    ├── test_pipeline.py               # 端到端：SMILES → 描述符 → logBB
+    ├── test_api.py                    # HTTP 端点契约（不依赖真实 LLM）
+    └── test_rag.py                    # 检索有效性 + 数值不变红线
 ```
 
 ## 验证结果
@@ -187,7 +237,9 @@ python -m pytest tests/ -q -s
 | 手算样例（SI 表12，从 SMILES 出发） | 10 个描述符误差 ≤ 4.2e-07，logBB = **−0.795757**（论文 −0.7958） |
 | 86 个测试集化合物 | 4 位小数完全一致 **80/86**，中位误差 **0.000025**，MAE 0.0188 |
 | 边界与缺失值 | 区间端点归属、NaN 走 missing 权重，均通过 |
-| pytest | **5 passed** |
+| FastAPI 端点 | /health、/descriptors、/predict、/term、/batch 全通过；HTTP 返回的 logBB 与公式引擎一致 |
+| RAG 红线 | 加证据前后 logBB 逐位相同；术语守门拦住无关问题 |
+| pytest | **16 passed** |
 
 **关于 6 个偏差样本（诚实说明）**：Supporting Information 表10/11 的描述符值只显示 4–5 位小数，而分箱边界是全精度（如 `18.88348407499998` 显示为 `18.8835`）。极少数真实值恰好卡在边界 1e-4 邻域内，用截断值查表会落错区间——这是**数据源显示精度限制，不是引擎错误**。引擎用 1e-4 边界容差补偿，最大偏差 0.427。
 
@@ -228,11 +280,14 @@ python scripts/ab_baseline.py
 
 公式参数与验证样例提取自论文 Supporting Information（表3、表9–12）。原始数据 PETBD 为公开数据集，遵循其使用条款；本项目不分发原始数据，仓库仅含参数文件与 86 个验证用例。
 
+RAG 语料（`data/corpus/`）是**演示用的概念集合**，内容为描述符定义与药化常识，来源标注在每条 `source` 字段中（RDKit/Mordred 文档、Todeschini & Consonni、Lipinski/Ertl 类药性规则、本项目论文 SI 与实验）。它**不是伪造的论文引文**，也没有 DOI——如需正式发表，请替换为论文真实参考文献片段。
+
 ## 路线图
 
 - [x] MVP：确定性公式引擎 + 描述符计算 + 适用域 + CLI
 - [x] LLM 解读实测（OpenAI 兼容端点；数字忠实度 28/28 可溯源）
 - [x] 对照实验：裸 LLM vs LLM+工具（A/B 基线已跑，见上节）
-- [ ] FastAPI 服务 + Web 前端
-- [ ] RAG 证据层（术语解释、文献支撑、域外原因检索）
+- [x] FastAPI 服务（/health /descriptors /predict /term /batch + Swagger 文档）
+- [x] RAG 证据层（BM25 术语解释、文献支撑、域外归因；零 API 消耗）
+- [ ] Web 前端（Streamlit 页面）
 - [ ] 扩大对照实验样本量（86 个 test 化合物全量），用于方法学论文
