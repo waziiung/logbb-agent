@@ -2,21 +2,25 @@
 name = "logbb-agent"
 version = "0.1.0"
 description = "自然语言驱动的 logBB 预测 Agent，核心是可解释闭式公式（LLM 只编排不算数）"
-requires-python = ">=3.10"
+readme = "README.md"
+requires-python = ">=3.10,<3.12"
 dependencies = [
+    # mordred 1.2.0 依赖 distutils（Python 3.12 移除），且不兼容 numpy 2.x，
+    # 因此 Python 与 numpy/pandas 都必须设上限。
     "rdkit>=2023.9",
-    "mordred>=1.2.0",
-    "numpy>=1.24",
-    "pandas>=2.0",
+    "mordred==1.2.0",
+    "numpy>=1.24,<2",
+    "pandas>=2.0,<2.2",
+    "networkx<3",
+    "six>=1.16",
     "requests>=2.31",
     "python-dotenv>=1.0",
     "openai>=1.0",
-    "fastapi>=0.100",
-    "uvicorn>=0.23",
 ]
 
 [project.optional-dependencies]
 dev = ["pytest>=7.0"]
+api = ["fastapi>=0.100", "uvicorn>=0.23"]
 
 [build-system]
 requires = ["setuptools>=68"]
