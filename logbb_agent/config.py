@@ -2,7 +2,13 @@
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
+
+# 必须在读取任何环境变量之前加载 .env。
+# 用显式路径，保证从任意工作目录运行（CLI / pytest / 脚本）都能找到项目根目录的 .env。
 ROOT = Path(__file__).resolve().parents[1]
+load_dotenv(ROOT / ".env")
+
 ARTIFACTS = ROOT / "artifacts"
 DATA = ROOT / "data"
 PARAMS_PATH = ARTIFACTS / "formula_params.json"

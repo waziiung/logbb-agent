@@ -10,11 +10,10 @@ from __future__ import annotations
 import argparse
 import json
 
-from dotenv import load_dotenv
-
 from .agent.orchestrator import AgentOrchestrator
 
-load_dotenv()
+# 说明：.env 由 logbb_agent.config 在导入时加载（显式指向项目根目录），
+# 因此这里无需再调用 load_dotenv()。
 
 
 def main():
