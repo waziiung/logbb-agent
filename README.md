@@ -189,6 +189,32 @@ curl -X POST http://127.0.0.1:8000/predict \
 
 端点：`GET /health`、`GET /descriptors`、`GET /term`、`POST /predict`、`POST /predict/batch`。
 
+**⑦ Web 交互界面（Streamlit）**
+
+```bash
+# 装前端依赖
+pip install streamlit
+
+# 终端1：起后端（8501 界面通过 HTTP 调它，不直接 import 公式引擎）
+uvicorn logbb_agent.api.app:app --host 127.0.0.1 --port 8000
+
+# 终端2：起界面
+streamlit run web/app.py --server.port 8501
+# 浏览器打开 http://127.0.0.1:8501
+```
+
+Windows 可用一键脚本：`bash web/start.sh`（同时拉起两个服务）。
+
+界面三个 Tab：
+
+| Tab | 能力 |
+|---|---|
+| 单分子预测 | 输入化合物/SMILES → logBB 大字 + 域内/域外徽章 + 逐描述符贡献条 + 解读 + 手算复核表 + 可展开的文献证据；内置 6 步执行链路 |
+| 批量预测 | 上传 CSV（含 `molecule` 列）→ 批量结果表 → 下载 CSV |
+| 术语问答（RAG） | 输入「TPSA 是什么」等 → 检索 `data/corpus/` 返回定义与来源，零 API 消耗 |
+
+前端只通过 HTTP 调 FastAPI，不 import `formula.py`——前后端边界清晰，换界面不动数值链路。
+
 ## 项目结构
 
 ```
@@ -219,6 +245,10 @@ logbb-agent/
 │   │   └── enrich.py                 # 三场景封装 + 术语守门
 │   ├── api/app.py                     # FastAPI：/health /predict /term /batch
 │   └── cli.py                         # 命令行入口
+├── web/
+│   ├── app.py                         # Streamlit 界面（通过 HTTP 调 API）
+│   ├── start.sh                       # 一键启动 API + 界面
+│   └── .streamlit/config.toml         # 色盲友好主题
 └── tests/
     ├── test_formula.py                # 公式数值验证（不依赖 rdkit）
     ├── test_pipeline.py               # 端到端：SMILES → 描述符 → logBB
@@ -289,5 +319,5 @@ RAG 语料（`data/corpus/`）是**演示用的概念集合**，内容为描述�
 - [x] 对照实验：裸 LLM vs LLM+工具（A/B 基线已跑，见上节）
 - [x] FastAPI 服务（/health /descriptors /predict /term /batch + Swagger 文档）
 - [x] RAG 证据层（BM25 术语解释、文献支撑、域外归因；零 API 消耗）
-- [ ] Web 前端（Streamlit 页面）
+- [x] Web 前端（Streamlit 三 Tab：单分子 / 批量 / 术语问答）
 - [ ] 扩大对照实验样本量（86 个 test 化合物全量），用于方法学论文

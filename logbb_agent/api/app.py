@@ -44,6 +44,7 @@ class PredictResponse(BaseModel):
     domain_reason: str
     explanation: str
     descriptors: dict[str, float | None] | None = None
+    contributions: list[dict[str, Any]] | None = None
     evidence: list[dict[str, Any]] | None = None
 
 
@@ -113,6 +114,7 @@ def predict(req: PredictRequest) -> PredictResponse:
         domain_reason=result.ad.reason,
         explanation=result.explanation,
         descriptors=result.descriptor_values,
+        contributions=[c.as_dict() for c in result.prediction.contributions],
         evidence=evidence,
     )
 
