@@ -155,7 +155,10 @@ logbb-agent/
 ├── data/
 │   ├── golden_cases.csv               # 86 个测试集化合物（SI 表9/10/11）
 │   └── hand_calculation_example.json  # 手算验证样例（SI 表12）
-├── scripts/extract_params.py          # 从 SI docx 重新生成参数
+├── scripts/
+│   ├── extract_params.py              # 从 SI docx 重新生成参数
+│   ├── verify_faithfulness.py         # LLM 解读的数字忠实度校验（零幻觉量化）
+│   └── ab_baseline.py                 # 对照实验：裸 LLM 直答 logBB 的误差
 ├── logbb_agent/
 │   ├── config.py                      # 路径与 LLM 配置
 │   ├── tools/                         # 确定性层（不 import 任何 LLM 库）
@@ -188,6 +191,39 @@ python -m pytest tests/ -q -s
 
 **关于 6 个偏差样本（诚实说明）**：Supporting Information 表10/11 的描述符值只显示 4–5 位小数，而分箱边界是全精度（如 `18.88348407499998` 显示为 `18.8835`）。极少数真实值恰好卡在边界 1e-4 邻域内，用截断值查表会落错区间——这是**数据源显示精度限制，不是引擎错误**。引擎用 1e-4 边界容差补偿，最大偏差 0.427。
 
+## 对照实验：LLM 直答 vs LLM+工具
+
+「数值零幻觉」不能只靠架构声明，需要量化。两个脚本给出直接对照：
+
+**B 组 · Agent（LLM 只解读已算好的结果）**
+
+```bash
+python scripts/verify_faithfulness.py
+```
+
+| 指标 | 结果 |
+|---|---|
+| 测试化合物 | 5 个（4 域内 + 1 域外） |
+| LLM 输出中的数字总数 | 28 |
+| **无法由公式结果溯源的数字** | **0** |
+| 域外样本是否主动告警 | 是（"判定为域外，可靠性有限，请谨慎参考"） |
+
+**A 组 · 裸 LLM（直接问它 logBB 是多少，不给任何计算结果）**
+
+```bash
+python scripts/ab_baseline.py
+```
+
+| 化合物 | 公式值 | 裸 LLM 直答 | 误差 |
+|---|---|---|---|
+| aspirin | 0.2456 | −0.7000 | 0.9456 |
+| caffeine | −1.8031 | −0.1000 | 1.7031 |
+| glucose | −0.0345 | −0.5000 | 0.4655 |
+| methanol | 0.6567 | 0.0000 | 0.6567 |
+| ibuprofen | −0.2950 | −0.5000 | 0.2050 |
+
+裸 LLM **5/5 都给出了"看起来合理"的数字，平均绝对误差 0.7952，仅 1/5 落在 0.3 以内**——这正是 LLM 数值幻觉的直接证据，也是本项目把数值计算完全交给确定性代码的理由。
+
 ## 数据来源
 
 公式参数与验证样例提取自论文 Supporting Information（表3、表9–12）。原始数据 PETBD 为公开数据集，遵循其使用条款；本项目不分发原始数据，仓库仅含参数文件与 86 个验证用例。
@@ -195,7 +231,8 @@ python -m pytest tests/ -q -s
 ## 路线图
 
 - [x] MVP：确定性公式引擎 + 描述符计算 + 适用域 + CLI
-- [ ] LLM 解读实测（接入 OpenAI 兼容端点）
+- [x] LLM 解读实测（OpenAI 兼容端点；数字忠实度 28/28 可溯源）
+- [x] 对照实验：裸 LLM vs LLM+工具（A/B 基线已跑，见上节）
 - [ ] FastAPI 服务 + Web 前端
 - [ ] RAG 证据层（术语解释、文献支撑、域外原因检索）
-- [ ] 对照实验：裸 LLM vs LLM+工具（用于方法学论文）
+- [ ] 扩大对照实验样本量（86 个 test 化合物全量），用于方法学论文

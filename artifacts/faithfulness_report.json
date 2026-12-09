@@ -1,0 +1,47 @@
+[
+  {
+    "query": "aspirin 能过血脑屏障吗",
+    "logbb": 0.2456,
+    "in_domain": true,
+    "explanation": "预测logBB为0.2456，适用域内，所有描述符均在训练取值范围内。正向贡献较大的是BCUTare-1l（0.4505893446）和LIT_PEOE_VSA8（0.3594082687）；负向贡献包括MATS1se（-0.1558890105）、LIT_NumAliphaticCarbocycles（-0.1456705654）及LIT_SMR_VSA5（-0.1150061119）。",
+    "n_numbers": 6,
+    "unmatched": [],
+    "hallucinated": []
+  },
+  {
+    "query": "caffeine",
+    "logbb": -1.8031,
+    "in_domain": true,
+    "explanation": "预测logBB为-1.8031，适用域判定为域内，所有描述符均在训练取值范围内。负向贡献主要来自LIT_SMR_VSA5（-0.3629481697）、LIT_TPSA（-0.3350894604）和MDEO-11（-0.2364803818）；BCUTare-1l（0.0750140561）和LIT_HalogenCount（0.01297501）为正向贡献。",
+    "n_numbers": 6,
+    "unmatched": [],
+    "hallucinated": []
+  },
+  {
+    "query": "NC(Cc1ccccc1CF)C(=O)O",
+    "logbb": -0.7958,
+    "in_domain": true,
+    "explanation": "预测logBB为-0.7958，适用域判定为域内，所有描述符均在训练取值范围内。贡献中，LIT_TPSA（0.1225656633）、BCUTare-1l（0.0882927495）和LIT_SMR_VSA5（0.109806967）为正；其余描述符贡献为负，其中MDEO-11为-0.2364803818。",
+    "n_numbers": 5,
+    "unmatched": [],
+    "hallucinated": []
+  },
+  {
+    "query": "glucose",
+    "logbb": -0.0345,
+    "in_domain": true,
+    "explanation": "预测logBB为-0.0345，适用域内，所有描述符均在训练取值范围内。贡献方面，LIT_TPSA（-0.527523618）是主要负向贡献，MDEO-11（0.5158721737）和LIT_SMR_VSA5（0.398927273）是主要正向贡献；其余描述符贡献较小或方向相反。",
+    "n_numbers": 4,
+    "unmatched": [],
+    "hallucinated": []
+  },
+  {
+    "query": "methanol",
+    "logbb": 0.6567,
+    "in_domain": false,
+    "explanation": "预测logBB为0.6567。贡献中，LIT_TPSA、LIT_SMR_VSA1和LIT_PEOE_VSA8的权重为正；LIT_SMR_VSA5、LIT_NumAliphaticCarbocycles、BCUTare-1l、MATS1se和Xp-0dv的权重为负。MDEO-11缺失或超出训练范围。该预测判定为域外：BCUTare-1l=2.488 超出训练范围 [1.97, 2.391]，Xp-0dv=1.447 超出训练范围 [2.239, 67.69]，因此预测可靠性有限。",
+    "n_numbers": 7,
+    "unmatched": [],
+    "hallucinated": []
+  }
+]

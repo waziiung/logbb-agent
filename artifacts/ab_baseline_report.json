@@ -1,0 +1,32 @@
+[
+  {
+    "compound": "aspirin",
+    "tool": 0.2456,
+    "llm": -0.7,
+    "err": 0.9456
+  },
+  {
+    "compound": "caffeine",
+    "tool": -1.8031,
+    "llm": -0.1,
+    "err": 1.7031
+  },
+  {
+    "compound": "glucose",
+    "tool": -0.0345,
+    "llm": -0.5,
+    "err": 0.4655
+  },
+  {
+    "compound": "methanol",
+    "tool": 0.6567,
+    "llm": 0.0,
+    "err": 0.6567
+  },
+  {
+    "compound": "ibuprofen",
+    "tool": -0.295,
+    "llm": -0.5,
+    "err": 0.205
+  }
+]
