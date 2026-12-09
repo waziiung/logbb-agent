@@ -14,6 +14,7 @@ from typing import Any
 from ..tools import descriptors as desc_tools
 from ..tools import smiles as smiles_tools
 from ..tools.applicability import ADResult, calculate_ad
+from ..tools.confidence import ConfidenceReport, assess
 from ..tools.formula import FormulaEngine, Prediction
 from .parser import ParsedInput, parse_user_input
 
@@ -26,9 +27,10 @@ class AgentResult:
     prediction: Prediction
     ad: ADResult
     explanation: str = ""
+    confidence: ConfidenceReport | None = None
 
     def as_dict(self) -> dict[str, Any]:
-        return {
+        out: dict[str, Any] = {
             "input": self.parsed.question,
             "canonical_smiles": self.canonical_smiles,
             "descriptors": self.descriptor_values,
@@ -36,6 +38,9 @@ class AgentResult:
             "applicability_domain": self.ad.as_dict(),
             "explanation": self.explanation,
         }
+        if self.confidence is not None:
+            out["confidence"] = self.confidence.as_dict()
+        return out
 
 
 class AgentOrchestrator:
@@ -59,7 +64,10 @@ class AgentOrchestrator:
         # 5. 适用域判定
         ad = calculate_ad(values)
 
-        result = AgentResult(parsed, canonical, values, prediction, ad)
+        # 5b. 可信度评估：区间 + 边界敏感性 + 完整性（不改 prediction.logbb）
+        confidence = assess(prediction, values, ad)
+
+        result = AgentResult(parsed, canonical, values, prediction, ad, confidence=confidence)
 
         # 6. 解读（可选 LLM，失败不影响结果）
         from .explainer import generate_explanation

@@ -227,14 +227,16 @@ logbb-agent/
 ├── scripts/
 │   ├── extract_params.py              # 从 SI docx 重新生成参数
 │   ├── verify_faithfulness.py         # LLM 解读的数字忠实度校验（零幻觉量化）
-│   └── ab_baseline.py                 # 对照实验：裸 LLM 直答 logBB 的误差
+│   ├── ab_baseline.py                 # 对照实验：裸 LLM 直答 logBB 的误差
+│   └── reconcile_golden.py            # 86 样本只读对账（R² 复现 + 残差分布）
 ├── logbb_agent/
 │   ├── config.py                      # 路径与 LLM 配置
 │   ├── tools/                         # 确定性层（不 import 任何 LLM 库）
 │   │   ├── formula.py                 # ★ 闭式公式引擎，纯 Python 零依赖
 │   │   ├── descriptors.py             # SMILES → 10 个描述符（RDKit + Mordred）
 │   │   ├── smiles.py                  # 名称 ↔ SMILES（PubChem + RDKit）
-│   │   └── applicability.py           # 适用域判定（leverage / 启发式）
+│   │   ├── applicability.py           # 适用域判定（leverage / 启发式）
+│   │   └── confidence.py              # ★ 可信度层：残差区间 + 边界敏感性（不改点估计）
 │   ├── agent/
 │   │   ├── parser.py                  # 输入解析（确定性）
 │   │   ├── orchestrator.py            # 工具串联
@@ -253,7 +255,8 @@ logbb-agent/
     ├── test_formula.py                # 公式数值验证（不依赖 rdkit）
     ├── test_pipeline.py               # 端到端：SMILES → 描述符 → logBB
     ├── test_api.py                    # HTTP 端点契约（不依赖真实 LLM）
-    └── test_rag.py                    # 检索有效性 + 数值不变红线
+    ├── test_rag.py                    # 检索有效性 + 数值不变红线
+    └── test_confidence.py             # 区间 / None 假阳性 / 边界敏感性（9 tests）
 ```
 
 ## 验证结果
@@ -269,9 +272,37 @@ python -m pytest tests/ -q -s
 | 边界与缺失值 | 区间端点归属、NaN 走 missing 权重，均通过 |
 | FastAPI 端点 | /health、/descriptors、/predict、/term、/batch 全通过；HTTP 返回的 logBB 与公式引擎一致 |
 | RAG 红线 | 加证据前后 logBB 逐位相同；术语守门拦住无关问题 |
-| pytest | **16 passed** |
+| 86 样本 R² 复现 | R²=**0.4966**（论文 0.4861，差 0.0104），地基成立 |
+| 预测区间 | 域内 80% / 域外 90% 经验分位数区间，域外更宽 |
+| None 假阳性修复 | 描述符缺失不再误判为域内（原 `applicability.py` 的 `continue` 漏洞） |
+| 边界敏感性 | 相对距离 <5% 标记，`<0.5%` 标为 critical |
+| pytest | **25 passed** |
 
-**关于 6 个偏差样本（诚实说明）**：Supporting Information 表10/11 的描述符值只显示 4–5 位小数，而分箱边界是全精度（如 `18.88348407499998` 显示为 `18.8835`）。极少数真实值恰好卡在边界 1e-4 邻域内，用截断值查表会落错区间——这是**数据源显示精度限制，不是引擎错误**。引擎用 1e-4 边界容差补偿，最大偏差 0.427。
+**关于 6 个偏差样本（诚实说明）**：Supporting Information 表10/11 的描述符值只显示 4–6 位小数，而分箱边界是全精度（如 `18.88348407499998` 显示为 `18.8835`，`2.192993267` 显示为 `2.19299`）。极少数真实值卡在边界 1e-5 量级邻域内，用截断值查表会落错区间——这是**数据源显示精度限制，不是引擎错误**。扫描过 eps ∈ [0, 1e-4]，最优 5e-5 也只复现 81/86，说明这是输入精度上限，无法靠代码完全消除。引擎维持 1e-4 容差，并把这些情况交给边界敏感性模块显式告警，而不是伪装成精确输出。
+
+## 可信度输出（阶段 0）
+
+点估计之外，每次预测现在返回「数值 + 区间 + 可信度信号」：
+
+```json
+{
+  "logbb": -0.7958,
+  "interval": [-1.8905, 0.5051],
+  "coverage": 0.8,
+  "verdict": "需谨慎：域内但有描述符紧贴切分点，建议结合区间判断",
+  "boundary_flags": [
+    {"descriptor": "MDEO-11", "rel_distance": 0.0, "severity": "critical"}
+  ],
+  "n_missing": 0
+}
+```
+
+- **区间来源**：86 个测试样本的实测残差（`logBB_exp − logBB_calc_paper`），经验分位数，非参数。R²=0.4861、MAE=0.8272 —— 这是低精度模型，区间因此很宽（80% 区间跨度约 2.4 logBB 单位），**如实呈现而非伪装高精度**。
+- **域内 vs 域外**：域内给 80% 区间，域外给 90% 区间（更宽）。
+- **边界敏感性**：每个描述符到最近分段边界的相对距离，<5% 标记，<0.5% 标 critical。分段模型在切分点处权重跳变，这是真实风险，不是理论担忧——对账中 6 个偏差样本全部落在此类。
+- **完整性**：任一描述符算不出（None）即判域外，不再用 `continue` 跳过。
+
+复现对账：`python scripts/reconcile_golden.py`（只读，不改任何模块）。
 
 ## 对照实验：LLM 直答 vs LLM+工具
 
@@ -320,4 +351,6 @@ RAG 语料（`data/corpus/`）是**演示用的概念集合**，内容为描述�
 - [x] FastAPI 服务（/health /descriptors /predict /term /batch + Swagger 文档）
 - [x] RAG 证据层（BM25 术语解释、文献支撑、域外归因；零 API 消耗）
 - [x] Web 前端（Streamlit 三 Tab：单分子 / 批量 / 术语问答）
+- [x] 可信度体系阶段 0：残差区间 + None 假阳性修复 + 边界敏感性标注（25 tests）
+- [ ] 阶段 1：精确 leverage（需要 `artifacts/train_descriptors.npy`，仓库未分发训练集矩阵）
 - [ ] 扩大对照实验样本量（86 个 test 化合物全量），用于方法学论文

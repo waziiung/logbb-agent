@@ -46,6 +46,13 @@ class PredictResponse(BaseModel):
     descriptors: dict[str, float | None] | None = None
     contributions: list[dict[str, Any]] | None = None
     evidence: list[dict[str, Any]] | None = None
+    # 阶段 0 可信度输出
+    interval: list[float] | None = None
+    coverage: float | None = None
+    verdict: str | None = None
+    boundary_flags: list[dict[str, Any]] | None = None
+    n_missing: int | None = None
+    confidence: dict[str, Any] | None = None
 
 
 class DescriptorInfo(BaseModel):
@@ -106,6 +113,7 @@ def predict(req: PredictRequest) -> PredictResponse:
             # RAG 是旁路增强，失败静默降级，不影响预测
             pass
 
+    conf = result.confidence.as_dict() if result.confidence else None
     return PredictResponse(
         input=result.parsed.question,
         canonical_smiles=result.canonical_smiles,
@@ -116,6 +124,12 @@ def predict(req: PredictRequest) -> PredictResponse:
         descriptors=result.descriptor_values,
         contributions=[c.as_dict() for c in result.prediction.contributions],
         evidence=evidence,
+        interval=conf["interval"] if conf else None,
+        coverage=conf["coverage"] if conf else None,
+        verdict=conf["verdict"] if conf else None,
+        boundary_flags=conf["boundary_flags"] if conf else None,
+        n_missing=conf["n_missing"] if conf else None,
+        confidence=conf,
     )
 
 

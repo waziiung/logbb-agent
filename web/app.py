@@ -157,6 +157,45 @@ with tab1:
 
                 st.markdown(f"**标准化 SMILES**：`{data['canonical_smiles']}`")
 
+                # 可信度信号（阶段 0）：区间 + 适用域 + 完整性 + 边界敏感性
+                if data.get("confidence"):
+                    conf = data["confidence"]
+                    st.markdown("**可信度评估**")
+                    c1, c2, c3 = st.columns(3)
+                    with c1:
+                        interval = conf.get("interval") or []
+                        if len(interval) == 2:
+                            cov = conf.get("coverage", 0.8)
+                            st.metric(
+                                f"{cov:.0%} 预测区间",
+                                f"[{interval[0]:.2f}, {interval[1]:.2f}]",
+                            )
+                            st.caption("基于 86 样本实测残差（经验分位数）")
+                    with c2:
+                        nm = conf.get("n_missing", 0)
+                        st.metric("描述符完整性", f"{10 - nm}/10")
+                        st.caption("可计算的描述符数量")
+                    with c3:
+                        nflag = len(conf.get("boundary_flags") or [])
+                        st.metric("贴边界描述符", f"{nflag}")
+                        st.caption("权重可能跳变的维度")
+                    verdict = conf.get("verdict", "")
+                    if "不可信" in verdict or "低可信" in verdict:
+                        st.warning(f"**{verdict}**")
+                    elif "需谨慎" in verdict:
+                        st.info(f"**{verdict}**")
+                    else:
+                        st.success(f"**{verdict}**")
+                    if conf.get("warnings"):
+                        with st.expander(f"告警明细（{len(conf['warnings'])} 条）"):
+                            for w in conf["warnings"]:
+                                st.markdown(f"- {w}")
+                    cal = conf.get("calibration", {})
+                    st.caption(
+                        f"校准依据：n={cal.get('n', 0)}，R²={cal.get('r2', 0):.3f}，"
+                        f"MAE={cal.get('mae', 0):.3f} · 区间仅量化不确定性，不改动上方点估计"
+                    )
+
                 # 逐描述符贡献（蓝 = 正，橙 = 负）
                 st.markdown("**逐描述符贡献**")
                 contrib = sorted(data.get("contributions", []), key=lambda c: -abs(c["weight"]))
@@ -224,11 +263,18 @@ with tab2:
                         st.error(f"请求失败：{e}")
                         st.stop()
                 if resp.status_code == 200:
+                    def _interval_str(r):
+                        iv = r.get("interval")
+                        return f"[{iv[0]:.2f}, {iv[1]:.2f}]" if iv and len(iv) == 2 else ""
+
                     out = pd.DataFrame([{
                         "molecule": r["input"],
                         "SMILES": r["canonical_smiles"],
                         "logBB": r["logbb"],
+                        "预测区间": _interval_str(r),
                         "适用域": "域内" if r["in_domain"] else "域外",
+                        "贴边界数": len(r.get("boundary_flags") or []),
+                        "可信结论": r.get("verdict") or "",
                         "说明": r["domain_reason"],
                     } for r in rows])
                     st.dataframe(out, use_container_width=True, hide_index=True)

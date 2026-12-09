@@ -41,10 +41,16 @@ class ADResult:
 def heuristic_domain(
     descriptor_values: dict[str, float | None], params: dict
 ) -> ADResult:
-    """无训练集时的启发式判定：任一描述符超出训练区间即域外。"""
+    """无训练集时的启发式判定：描述符缺失或超出训练区间即域外。
+
+    注意：缺失值（None）过去被 `continue` 跳过，导致所有描述符都算不出的分子
+    反而拿到 in_domain=True —— 这是最危险的假阳性。现在缺失直接判域外。
+    """
     violations = []
+    missing = []
     for desc, value in descriptor_values.items():
         if value is None:
+            missing.append(desc)
             continue
         segments = params["descriptors"][desc]
         intervals = [s["segment"] for s in segments if s["segment"]["kind"] == "interval"]
@@ -54,9 +60,11 @@ def heuristic_domain(
         hi = max(s["hi"] for s in intervals)
         if value < lo or value > hi:
             violations.append(f"{desc}={value:.4g} 超出训练范围 [{lo:.4g}, {hi:.4g}]")
+    if missing:
+        violations.insert(0, f"描述符无法计算：{', '.join(missing)}")
     if violations:
         return ADResult(False, "heuristic", None, "；".join(violations[:3]))
-    return ADResult(True, "heuristic", None, "所有描述符均在训练取值范围内")
+    return ADResult(True, "heuristic", None, "所有描述符均可计算且落在训练取值范围内")
 
 
 def calculate_ad(descriptor_values: dict[str, float | None]) -> ADResult:
