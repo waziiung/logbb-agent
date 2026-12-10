@@ -11,7 +11,7 @@ from __future__ import annotations
 import re
 from typing import TYPE_CHECKING
 
-from .retriever import Hit, get_retriever
+from .retriever import Hit, get_retriever, _ZH_STOPWORDS
 
 if TYPE_CHECKING:
     from ..agent.orchestrator import AgentResult
@@ -29,12 +29,24 @@ def _query_terms(text: str) -> set[str]:
     return out
 
 
+def _strip_zh_stopwords(seg: str) -> str:
+    """剥掉中文疑问/虚词，得到查询骨架。
+
+    例如「模型有什么局限」→「模型局限」，使被「有什么」隔断的 tag 仍能命中。
+    长词优先替换，避免「什么」被单字「什」截断这类错误。
+    """
+    for w in sorted(_ZH_STOPWORDS, key=len, reverse=True):
+        seg = seg.replace(w, "")
+    return seg
+
+
 def _has_term_signal(query: str) -> bool:
     """确定性守门：问题必须命中语料中的完整术语，否则不算术语问题。
 
     匹配规则（避免 BM25 常见字弱匹配）：
       - 英文：整词相等（TPSA、logBB、BCUT...）
-      - 中文：查询连续串包含某个完整 tag，或某 tag 包含查询连续串
+      - 中文：查询连续串包含某个完整 tag，或某 tag 包含查询连续串；
+              另用去虚词后的查询骨架再比一次（应对「模型有什么局限」这类问法）
     """
     retriever = get_retriever()
     if retriever is None:
@@ -52,9 +64,13 @@ def _has_term_signal(query: str) -> bool:
         return True
     # 中文：完整 tag 出现在任一查询中文串里，或查询串是某 tag 的子串（长度>=2）
     zh_query = [t for t in q_terms if t and not t[0].isascii()]
+    # 查询骨架：去掉「什么 / 有什么 / 如何」等疑问虚词后再比，覆盖插词问法
+    zh_skeletons = [s for s in (_strip_zh_stopwords(q) for q in zh_query) if len(s) >= 2]
     for tag in tags:
         if tag and not tag[0].isascii():
             if any(tag in q or q in tag for q in zh_query):
+                return True
+            if any(tag in s or s in tag for s in zh_skeletons):
                 return True
     return False
 
