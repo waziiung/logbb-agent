@@ -1,0 +1,208 @@
+[
+  {
+    "id": "R01",
+    "title": "类药五规则",
+    "text": "类药五规则 Lipinski Rule of Five 用分子量、脂溶性logP、氢键供体和受体数目等简单性质判断化合物的类药性与口服吸收潜力。这些规则并非专为血脑屏障建立，其对BBB渗透性的解释能力具有局限，但分子量、脂溶性和氢键能力被后续logBB QSAR研究反复用作基础描述符。",
+    "source": "Lipinski CA, Lombardo F, Dominy BW, Feeney PJ. Experimental and computational approaches to estimate solubility and permeability in drug discovery and development settings. Advanced Drug Delivery Reviews, 2001, 46(1-3):3-26. DOI: 10.1016/S0169-409X(00)00129-0",
+    "tags": [
+      "Lipinski",
+      "类药五规则",
+      "Rule of Five",
+      "logP",
+      "分子量"
+    ]
+  },
+  {
+    "id": "R02",
+    "title": "Veber口服生物利用度规则",
+    "text": "Veber规则指出分子柔性、极性表面积和氢键供体受体总数是影响口服生物利用度的关键因素，低极性表面积与适度可旋转键数有利于吸收。Veber规则虽针对口服生物利用度提出，但其极性表面积指标TPSA后来被广泛用于中枢神经系统药物设计与BBB渗透性评价。",
+    "source": "Veber DF, Johnson SR, Cheng HY, et al. Molecular properties that influence the oral bioavailability of drug candidates. Journal of Medicinal Chemistry, 2002, 45(12):2615-2623. DOI: 10.1021/jm020017n",
+    "tags": [
+      "Veber",
+      "口服生物利用度",
+      "TPSA",
+      "极性表面积",
+      "可旋转键"
+    ]
+  },
+  {
+    "id": "R03",
+    "title": "Clark极性表面积BBB模型",
+    "text": "Clark基于极性表面积PSA和计算logP建立简洁QSAR模型预测血脑屏障渗透，证明少量可快速计算的分子描述符即可对logBB进行定量预测，并揭示极性与脂溶性在BBB渗透中的重要作用。Clark的工作是TPSA用于logBB预测的奠基性研究。",
+    "source": "Clark DE. Rapid calculation of polar molecular surface area and its application to the prediction of transport phenomena. Part 2. Prediction of blood-brain barrier penetration. Journal of Pharmaceutical Sciences, 1999, 88(8):815-821. DOI: 10.1021/js980402t",
+    "tags": [
+      "Clark",
+      "极性表面积",
+      "PSA",
+      "TPSA",
+      "logBB",
+      "BBB渗透"
+    ]
+  },
+  {
+    "id": "R04",
+    "title": "Hou Xu简单描述符BBB模型",
+    "text": "Hou与Xu基于115个结构多样的化合物建立logBB QSPR模型，采用极性表面积、分子体积等简单分子描述符建模，证明少量易算描述符即可定量预测脑血分配。这是早期小规模描述符logBB建模的代表，说明极性与分子大小是脑分布的基础影响因素。",
+    "source": "Hou TJ, Xu XJ. ADME evaluation in drug discovery. 3. Modeling blood-brain barrier partitioning using simple molecular descriptors. Journal of Chemical Information and Computer Sciences, 2003, 43(6):2137-2152. DOI: 10.1021/ci034134i",
+    "tags": [
+      "Hou",
+      "简单描述符",
+      "logBB",
+      "极性表面积",
+      "分子体积",
+      "QSAR"
+    ]
+  },
+  {
+    "id": "R05",
+    "title": "CNS多参数优化",
+    "text": "CNS MPO即从中枢神经系统药物设计角度综合脂溶性、TPSA、分子量、氢键供体和pKa等性质的多参数优化方法，用于平衡类药性质以提高CNS候选药物成功率。CNS MPO方法为引入先验描述符提供了依据，强调单一性质难以决定脑渗透。",
+    "source": "Wager TT, Hou X, Verhoest PR, Villalobos A. Moving beyond rules: the development of a central nervous system multiparameter optimization approach. ACS Chemical Neuroscience, 2010, 1(6):435-449. DOI: 10.1021/cn100008c",
+    "tags": [
+      "CNS MPO",
+      "多参数优化",
+      "中枢神经系统",
+      "pKa",
+      "TPSA",
+      "药物设计"
+    ]
+  },
+  {
+    "id": "R06",
+    "title": "Labute VSA描述符",
+    "text": "Labute提出一类广泛适用的VSA描述符，按范德华表面积对原子性质分箱累加。SMR VSA按摩尔折射率分箱反映极化性，PEOE VSA按Gasteiger部分电荷分箱反映电荷分布与疏水性。这类描述符常用于预测膜通透性与分布系数，是多个logBB模型的重要特征来源。",
+    "source": "Labute P. A widely applicable set of descriptors. Journal of Molecular Graphics and Modelling, 2000, 18(4-5):464-477. DOI: 10.1016/S1093-3263(00)00068-1",
+    "tags": [
+      "Labute",
+      "VSA",
+      "SMR_VSA",
+      "PEOE_VSA",
+      "摩尔折射",
+      "范德华表面积"
+    ]
+  },
+  {
+    "id": "R07",
+    "title": "Mordred描述符计算器",
+    "text": "Mordred是开源分子描述符计算器，可提供大量二维和三维分子描述符，覆盖拓扑、连接性、环结构、官能团、原子片段及理化性质。该工具以SMILES为输入，是研究常用的描述符生成工具，支持在无商业软件环境下可复现地计算分子特征。",
+    "source": "Moriwaki H, Tian YS, Kawashita N, Takagi T. Mordred: a molecular descriptor calculator. Journal of Cheminformatics, 2018, 10:4. DOI: 10.1186/s13321-018-0258-y",
+    "tags": [
+      "Mordred",
+      "分子描述符",
+      "2D描述符",
+      "3D描述符",
+      "SMILES",
+      "开源工具"
+    ]
+  },
+  {
+    "id": "R08",
+    "title": "P-gp外排与BBB",
+    "text": "P糖蛋白 P-glycoprotein 等外排转运体能够显著限制化合物进入脑组织，是决定中枢神经系统药物脑内暴露的关键因素。被动渗透性与P-gp介导外存的差异可区分CNS与非CNS上市药物，这解释了为何仅靠被动扩散描述符难以完全预测实际脑分布。",
+    "source": "Mahar Doan KM, Humphreys JE, Webster LO, et al. Passive permeability and P-glycoprotein-mediated efflux differentiate central nervous system and non-CNS marketed drugs. Journal of Pharmacology and Experimental Therapeutics, 2002, 303(3):1029-1037. DOI: 10.1124/jpet.102.039255",
+    "tags": [
+      "P-gp",
+      "P糖蛋白",
+      "外排转运体",
+      "外排",
+      "脑内暴露",
+      "CNS药物"
+    ]
+  },
+  {
+    "id": "R09",
+    "title": "BBB渗透机制QSAR综述",
+    "text": "血脑屏障渗透是脂溶性、极性、分子大小、电荷及主动转运等多因素共同作用的结果，单一描述符难以充分解释不同结构化合物的logBB差异。该综述系统梳理了QSAR方法在BBB渗透机制研究中的应用，指出拓扑、表面积、电荷等描述符被广泛用于渗透性定量建模。",
+    "source": "Bujak R, Struck-Lewicka W, Kaliszan M, Kaliszan R, Markuszewski MJ. Blood-brain barrier permeability mechanisms in view of quantitative structure-activity relationships. Journal of Pharmaceutical and Biomedical Analysis, 2015, 108:29-37. DOI: 10.1016/j.jpba.2015.01.046",
+    "tags": [
+      "BBB渗透",
+      "血脑屏障",
+      "QSAR",
+      "脂溶性",
+      "电荷",
+      "综述"
+    ]
+  },
+  {
+    "id": "R10",
+    "title": "Shaker机器学习logBB模型",
+    "text": "Shaker等基于913个logBB数据构建LightGBM机器学习模型LogBB_Pred，结合10折交叉验证与外部测试，报告交叉验证R2为0.59、外部测试R2约0.61。Shaker等的工作展示梯度提升方法在logBB定量预测中的潜力，是近年来较大规模数据集上机器学习建模的代表。",
+    "source": "Shaker B, Lee J, Lee Y, et al. A machine learning-based quantitative model (LogBB_Pred) to predict the blood-brain barrier permeability of drug compounds. Bioinformatics, 2023, 39(10):btad577. DOI: 10.1093/bioinformatics/btad577",
+    "tags": [
+      "LightGBM",
+      "机器学习",
+      "logBB",
+      "LogBB_Pred",
+      "梯度提升",
+      "外部测试"
+    ]
+  },
+  {
+    "id": "R11",
+    "title": "Fan五描述符logBB模型",
+    "text": "Fan等基于自建193个CNS相关化合物数据集，用遗传算法结合回归建立仅含5个分子描述符的紧凑logBB模型，交叉验证R2达到0.72，并采用多个内部和外部测试集验证。Fan等的工作表明少量可解释描述符即可获得可用的预测性能，是小特征logBB建模的重要参照。",
+    "source": "Fan Y, Unwalla R, Denny RA, et al. Insights for Predicting Blood-Brain Barrier Penetration of CNS Targeted Molecules Using QSPR Approaches. Journal of Chemical Information and Modeling, 2010, 50(6):1123-1133. DOI: 10.1021/ci900384c",
+    "tags": [
+      "Fan",
+      "五描述符",
+      "logBB",
+      "遗传算法",
+      "CNS",
+      "紧凑模型"
+    ]
+  },
+  {
+    "id": "R12",
+    "title": "PETBD示踪剂数据集",
+    "text": "PETBD是公开的PET示踪剂生物分布数据集，由Su等构建，包含1056个示踪剂在14个器官的分布数据，并记录注射后60分钟的组织分布，以脑血浓度比对数表示logBB。该数据集及其QSAR模型已公开发布，可用于血脑屏障渗透性预测研究。",
+    "source": "Su Q, Ye Z, Han C, et al. QSAR Prediction of BBB Permeability Based on Machine Learning upon PETBD: A Novel Data Set of PET Tracers. Journal of Medicinal Chemistry, 2026, 69(2):944-963. DOI: 10.1021/acs.jmedchem.5c01791",
+    "tags": [
+      "PETBD",
+      "数据集",
+      "PET示踪剂",
+      "logBB",
+      "Su",
+      "生物分布"
+    ]
+  },
+  {
+    "id": "R13",
+    "title": "深度学习BBB渗透模型",
+    "text": "Radchenko等基于529个结构多样化合物构建深度神经网络模型预测血脑屏障渗透，报告交叉验证Q2为0.815。Radchenko等的工作代表深度学习方法在BBB渗透预测中的应用，同时指出数据规模、化学空间和验证协议差异会影响性能估计，跨研究直接比较R2需谨慎。",
+    "source": "Radchenko EV, Dyabina AS, Palyulin VA. Towards Deep Neural Network Models for the Prediction of the Blood-Brain Barrier Permeability for Diverse Organic Compounds. Molecules, 2020, 25(24):5901. DOI: 10.3390/molecules25245901",
+    "tags": [
+      "深度学习",
+      "神经网络",
+      "BBB渗透",
+      "logBB",
+      "交叉验证",
+      "529化合物"
+    ]
+  },
+  {
+    "id": "R14",
+    "title": "SHAP全局解释方法",
+    "text": "SHAP是一套基于Shapley值解释模型预测的方法，把复杂模型的预测分解为各特征贡献，支持从单样本局部解释到全局理解。TreeExplainer是针对树模型的精确计算算法，可高效计算XGBoost等模型的SHAP值，用于识别对logBB预测贡献最大的分子描述符。",
+    "source": "Lundberg SM, Erion G, Chen H, et al. From Local Explanations to Global Understanding with Explainable AI for Trees. Nature Machine Intelligence, 2020, 2(1):56-67. DOI: 10.1038/s42256-019-0138-9",
+    "tags": [
+      "SHAP",
+      "TreeExplainer",
+      "可解释性",
+      "Shapley值",
+      "全局解释"
+    ]
+  },
+  {
+    "id": "R15",
+    "title": "XGBoost梯度提升",
+    "text": "XGBoost是可扩展的梯度提升树系统，通过集成多棵决策树实现高效非线性回归与分类，广泛应用于结构性质预测任务。其常用的300棵树、最大深度5、学习率0.05等超参数配置可获得较强拟合能力，但需注意训练集高拟合度未必转化为外部预测能力。",
+    "source": "Chen T, Guestrin C. XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 2016:785-794. DOI: 10.1145/2939672.2939785",
+    "tags": [
+      "XGBoost",
+      "极端梯度提升",
+      "梯度提升",
+      "决策树",
+      "集成学习"
+    ]
+  }
+]

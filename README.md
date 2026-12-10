@@ -223,7 +223,12 @@ logbb-agent/
 ├── data/
 │   ├── golden_cases.csv               # 86 个测试集化合物（SI 表9/10/11）
 │   ├── hand_calculation_example.json  # 手算验证样例（SI 表12）
-│   └── corpus/bbb_concepts.json       # RAG 语料：10 个概念条目（可插拔）
+│   └── corpus/                        # RAG 语料：四类真实语料，共 47 条
+│       ├── bbb_concepts.json          # 10 条基础概念（C01–C10）
+│       ├── methodology.json           # M 方法学：9 条（特征选择/建模/验证）
+│       ├── literature.json            # R 文献背景：15 条（均带 DOI）
+│       ├── drug_cases.json            # D 药物案例：6 条（PET 示踪剂实测 logBB）
+│       └── results_limits.json        # L 结果局限：7 条（性能/适用域/局限）
 ├── scripts/
 │   ├── extract_params.py              # 从 SI docx 重新生成参数
 │   ├── verify_faithfulness.py         # LLM 解读的数字忠实度校验（零幻觉量化）
@@ -272,6 +277,7 @@ python -m pytest tests/ -q -s
 | 边界与缺失值 | 区间端点归属、NaN 走 missing 权重，均通过 |
 | FastAPI 端点 | /health、/descriptors、/predict、/term、/batch 全通过；HTTP 返回的 logBB 与公式引擎一致 |
 | RAG 红线 | 加证据前后 logBB 逐位相同；术语守门拦住无关问题 |
+| RAG 语料 | 四类真实语料共 47 条（M9/R15/D6/L7 + 基础 10）；术语问答命中 TPSA、互信息、VIF、适用域、药物案例等 |
 | 86 样本 R² 复现 | R²=**0.4966**（论文 0.4861，差 0.0104），地基成立 |
 | 预测区间 | 域内 80% / 域外 90% 经验分位数区间，域外更宽 |
 | None 假阳性修复 | 描述符缺失不再误判为域内（原 `applicability.py` 的 `continue` 漏洞） |
@@ -341,7 +347,9 @@ python scripts/ab_baseline.py
 
 公式参数与验证样例提取自论文 Supporting Information（表3、表9–12）。原始数据 PETBD 为公开数据集，遵循其使用条款；本项目不分发原始数据，仓库仅含参数文件与 86 个验证用例。
 
-RAG 语料（`data/corpus/`）是**演示用的概念集合**，内容为描述符定义与药化常识，来源标注在每条 `source` 字段中（RDKit/Mordred 文档、Todeschini & Consonni、Lipinski/Ertl 类药性规则、本项目论文 SI 与实验）。它**不是伪造的论文引文**，也没有 DOI——如需正式发表，请替换为论文真实参考文献片段。
+RAG 语料（`data/corpus/`）按**四类真实语料**组织，共 47 条：M 方法学 9 条、R 文献背景 15 条、D 药物案例 6 条、L 结果局限 7 条，另有 10 条基础概念。R 类每条均带可核 DOI（取自论文参考文献表）；D 类只用 `golden_cases.csv` 中的**实测** `logBB_exp`，并在正文明确标注实测与计算的区别，绝不把预测值写成实测值；L 类数值与论文 Table 3 及阶段 0 区间一致。M/L 类中源自本项目论文/SI 的条目，`source` 显式标注"数据未发表，暂无 DOI"，不伪造 DOI。
+
+> 语料准入遵循五条一票否决 + 五维打分（详见各条目 `tags` 与 `source` 规范）：可追溯来源、不与结果冲突、不把预测当实测、不整段照抄、与本项目 logBB 及 10 个描述符相关。
 
 ## 路线图
 
@@ -350,6 +358,7 @@ RAG 语料（`data/corpus/`）是**演示用的概念集合**，内容为描述�
 - [x] 对照实验：裸 LLM vs LLM+工具（A/B 基线已跑，见上节）
 - [x] FastAPI 服务（/health /descriptors /predict /term /batch + Swagger 文档）
 - [x] RAG 证据层（BM25 术语解释、文献支撑、域外归因；零 API 消耗）
+- [x] RAG 知识库补全：四类真实语料 47 条（M 方法学 / R 文献背景 / D 药物案例 / L 结果局限）
 - [x] Web 前端（Streamlit 三 Tab：单分子 / 批量 / 术语问答）
 - [x] 可信度体系阶段 0：残差区间 + None 假阳性修复 + 边界敏感性标注（25 tests）
 - [ ] 阶段 1：精确 leverage（需要 `artifacts/train_descriptors.npy`，仓库未分发训练集矩阵）

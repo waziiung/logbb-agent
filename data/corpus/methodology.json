@@ -1,0 +1,122 @@
+[
+  {
+    "id": "M01",
+    "title": "低方差预过滤",
+    "text": "低方差预过滤是无监督特征选择方法，通过剔除样本间近乎不变的近常数特征压缩搜索空间。对1613个数值化Mordred描述符逐列计算训练集方差，删除方差小于0.01的描述符，剔除351个近常数特征后保留1262个。阈值与保留规则仅由训练集确定，验证集和测试集不参与估计，以避免信息泄漏。",
+    "source": "Guyon I, Elisseeff A. An Introduction to Variable and Feature Selection. Journal of Machine Learning Research, 2003, 3:1157-1182.",
+    "tags": [
+      "variance filtering",
+      "方差过滤",
+      "低方差预筛选",
+      "特征选择",
+      "Mordred"
+    ]
+  },
+  {
+    "id": "M02",
+    "title": "互信息筛选",
+    "text": "互信息衡量描述符与目标变量之间的统计依赖，不要求线性关系，可捕捉非线性关联。具体实现用基于k近邻距离的非参数估计mutual_info_regression，参数n_neighbors=3、随机种子42，对1262个候选描述符逐一计算并降序排序。前20位MI值与范围0.188至0.222，随后与SHAP前30名取并集去重形成融合候选集。全部计算仅在训练集完成。",
+    "source": "Kraskov A, Stögbauer H, Grassberger P. Estimating mutual information. Physical Review E, 2004, 69(6):066138. DOI: 10.1103/PhysRevE.69.066138",
+    "tags": [
+      "mutual information",
+      "互信息",
+      "MI筛选",
+      "k近邻估计",
+      "非线性关联"
+    ]
+  },
+  {
+    "id": "M03",
+    "title": "SHAP特征重要性",
+    "text": "SHAP基于Shapley值把模型预测分解到各特征贡献，以平均绝对SHAP值作为全局重要性指标。在训练集上训练XGBoost回归模型并用TreeExplainer计算描述符SHAP值，取重要性前30名与MI前20名取并集去重形成45个融合候选。两者实际重叠5个描述符，其余25个为新增特征，表明两种方法从不同角度识别候选特征。",
+    "source": "Lundberg SM, Lee SI. A Unified Approach to Interpreting Model Predictions. Advances in Neural Information Processing Systems, 2017, 30:4765-4774.",
+    "tags": [
+      "SHAP",
+      "沙普利值",
+      "特征重要性",
+      "TreeExplainer",
+      "XGBoost"
+    ]
+  },
+  {
+    "id": "M04",
+    "title": "VIF共线性诊断",
+    "text": "方差膨胀因子衡量某预测变量的方差因与其他变量线性相关而产生的膨胀程度，是常用的多重共线性诊断指标。预设VIF大于10为剔除标准，采用迭代方式每轮剔除当前VIF最高且超阈值的描述符并重算，直至全部不超10。45个融合候选经15轮筛选保留31个，最终特征VIF范围为1.23至4.98，均低于阈值。",
+    "source": "O'Brien RM. A Caution Regarding Rules of Thumb for Variance Inflation Factors. Quality & Quantity, 2007, 41(5):673-690. DOI: 10.1007/s11135-006-9018-6",
+    "tags": [
+      "VIF",
+      "方差膨胀因子",
+      "共线性诊断",
+      "多重共线性",
+      "迭代剔除"
+    ]
+  },
+  {
+    "id": "M05",
+    "title": "分位数分箱与闭式公式",
+    "text": "可解释加性模型先把10个描述符展开为设计矩阵：连续描述符按分位数离散为不超过12个区间，分类描述符独热编码，缺失值设为独立指示项；再用带L2正则化的岭回归RidgeCV联合拟合所有展开项，正则化强度在10的负3次方至10的3次方范围内经5折交叉验证确定。最终模型为logBB≈截距加各描述符分段函数之和，可人工复算。",
+    "source": "Hoerl AE, Kennard RW. Ridge Regression: Biased Estimation for Nonorthogonal Problems. Technometrics, 1970, 12(1):55-67. DOI: 10.1080/00401706.1970.10488634",
+    "tags": [
+      "分位数分箱",
+      "闭式公式",
+      "岭回归",
+      "RidgeCV",
+      "加性模型",
+      "L2正则化"
+    ]
+  },
+  {
+    "id": "M06",
+    "title": "Y随机化检验",
+    "text": "Y-randomization通过随机打乱响应变量标签并重新建模，检验模型性能是否可能源自偶然的标签与描述符关联。将logBB标签随机打乱100次后按原流程重训三种模型，随机化R2均值分别为负0.006、负0.366和负0.008，最大值分别为0.142、0.016和0.078，均明显低于真实测试集R2，表明模型性能并非主要来自随机关联。",
+    "source": "Rücker C, Rücker G, Meringer M. y-Randomization and Its Variants in QSPR/QSAR. Journal of Chemical Information and Modeling, 2007, 47(6):2345-2357. DOI: 10.1021/ci700157b",
+    "tags": [
+      "Y-randomization",
+      "Y随机化",
+      "标签打乱",
+      "稳健性检验",
+      "偶然相关"
+    ]
+  },
+  {
+    "id": "M07",
+    "title": "Bootstrap置信区间",
+    "text": "Bootstrap通过对训练集有放回重采样并重新拟合，获得统计量的经验分布与置信区间，用于评估性能估计的不确定性。对训练集进行200次重采样并在原始测试集计算R2，加性公式、XGBoost和EBM测试R2的95%区间分别为0.203至0.487、0.318至0.550和0.310至0.423，各区间下界均高于0。",
+    "source": "Efron B, Tibshirani R. Bootstrap Methods for Standard Errors, Confidence Intervals, and Other Measures of Statistical Accuracy. Statistical Science, 1986, 1(1):54-75. DOI: 10.1214/ss/1177013815",
+    "tags": [
+      "Bootstrap",
+      "自助重采样",
+      "置信区间",
+      "不确定性",
+      "R2"
+    ]
+  },
+  {
+    "id": "M08",
+    "title": "Williams图适用域",
+    "text": "适用域分析用杠杆值衡量测试化合物相对于训练集描述符空间的偏离程度，警戒杠杆值h星等于3乘以p加1再除以n，其中p为描述符数、n为训练样本数。在p为10、n为398时，h星为0.0829；86个测试化合物中仅3个即3.5%超过阈值，说明绝大多数样本在适用域内。杠杆值反映结构外推程度，低杠杆不等于全面可靠。",
+    "source": "Gramatica P. Principles of QSAR Models Validation: Internal and External. QSAR & Combinatorial Science, 2007, 26(5):694-701. DOI: 10.1002/qsar.200610151",
+    "tags": [
+      "applicability domain",
+      "适用域",
+      "Williams图",
+      "leverage",
+      "杠杆值",
+      "0.0829"
+    ]
+  },
+  {
+    "id": "M09",
+    "title": "经验模型上限分析",
+    "text": "经验模型上限分析用Spearman秩相关系数衡量预测值与实测logBB的排序一致性，并把三种模型中的最大值定义为当前测试集与描述符体系下的经验上限。XGBoost的rho最大为0.636，加性公式为0.625，达到上限的98.2%。该上限仅作为模型间比较的辅助参照，不构成严格意义上的实验噪声上限。",
+    "source": "Spearman C. The Proof and Measurement of Association between Two Things. The American Journal of Psychology, 1904, 15(1):72-101. DOI: 10.2307/1412159",
+    "tags": [
+      "Spearman",
+      "秩相关",
+      "经验模型上限",
+      "0.636",
+      "98.2%",
+      "模型比较"
+    ]
+  }
+]

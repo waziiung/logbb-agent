@@ -1,0 +1,88 @@
+[
+  {
+    "id": "D01",
+    "title": "FP-DTBZ实测logBB",
+    "text": "18F-FP-DTBZ是一种靶向囊泡单胺转运体的PET示踪剂，其实测logBB为2.07，属于高脑渗透化合物。该化合物拓扑极性表面积LIT_TPSA为41.93平方埃，脂肪族碳环数LIT_NumAliphaticCarbocycles为2。其实测值来自公开PETBD数据集的原始实验记录，可作为高渗透示踪剂的结构参照。",
+    "source": "实测值取自本研究 Supporting Information Table 9-11（数据未发表，暂无DOI）；原始数据集见 Su Q, et al. Journal of Medicinal Chemistry, 2026, 69(2):944-963. DOI: 10.1021/acs.jmedchem.5c01791",
+    "tags": [
+      "FP-DTBZ",
+      "DTBZ",
+      "氟代DTBZ",
+      "VMAT2",
+      "示踪剂",
+      "logBB",
+      "实测值"
+    ]
+  },
+  {
+    "id": "D02",
+    "title": "氟代普萘洛尔实测logBB",
+    "text": "S-氟代普萘洛尔是β受体阻滞剂普萘洛尔的含氟类似物，其实测logBB为1.21，属于较高脑渗透化合物。该化合物拓扑极性表面积LIT_TPSA为41.49平方埃，BCUTare-1l为2.155。较弱的极性表面积与其较高脑渗透一致，体现极性表面积对被动扩散的影响。",
+    "source": "实测值取自本研究 Supporting Information Table 9-11（数据未发表，暂无DOI）；原始数据集见 Su Q, et al. Journal of Medicinal Chemistry, 2026, 69(2):944-963. DOI: 10.1021/acs.jmedchem.5c01791",
+    "tags": [
+      "Fluoropropranolol",
+      "氟代普萘洛尔",
+      "普萘洛尔",
+      "propranolol",
+      "β受体阻滞剂",
+      "logBB",
+      "实测值"
+    ]
+  },
+  {
+    "id": "D03",
+    "title": "MCL-322实测logBB",
+    "text": "18F-MCL-322是一种PET示踪剂，其实测logBB为3.4，是数据集中脑渗透最高的化合物之一。该化合物拓扑极性表面积LIT_TPSA为29.54平方埃，卤素数LIT_HalogenCount为2。极低的极性表面积与其极高的脑内分布相一致。",
+    "source": "实测值取自本研究 Supporting Information Table 9-11（数据未发表，暂无DOI）；原始数据集见 Su Q, et al. Journal of Medicinal Chemistry, 2026, 69(2):944-963. DOI: 10.1021/acs.jmedchem.5c01791",
+    "tags": [
+      "MCL-322",
+      "18F-MCL-322",
+      "示踪剂",
+      "logBB",
+      "实测值",
+      "高渗透"
+    ]
+  },
+  {
+    "id": "D04",
+    "title": "高渗透示踪剂1356实测",
+    "text": "1356-18F1是一种PET示踪剂，其实测logBB为3.23，属于高脑渗透化合物。该化合物拓扑极性表面积LIT_TPSA为32.34平方埃，SMR_VSA1为9.18。低极性表面积与特定分子折射分布共同对应较高的脑血分配，是数据集中实测值最高的样本之一。",
+    "source": "实测值取自本研究 Supporting Information Table 9-11（数据未发表，暂无DOI）；原始数据集见 Su Q, et al. Journal of Medicinal Chemistry, 2026, 69(2):944-963. DOI: 10.1021/acs.jmedchem.5c01791",
+    "tags": [
+      "1356-18F1",
+      "1356",
+      "示踪剂",
+      "logBB",
+      "实测值",
+      "高渗透"
+    ]
+  },
+  {
+    "id": "D05",
+    "title": "低渗透示踪剂1176实测",
+    "text": "1176-11C6是一种碳11标记PET示踪剂，其实测logBB为负3.5，是数据集中脑渗透最低的化合物。该化合物拓扑极性表面积LIT_TPSA为69.39平方埃，卤素数LIT_HalogenCount为0。较高极性表面积与较低的脑内分布相对应。",
+    "source": "实测值取自本研究 Supporting Information Table 9-11（数据未发表，暂无DOI）；原始数据集见 Su Q, et al. Journal of Medicinal Chemistry, 2026, 69(2):944-963. DOI: 10.1021/acs.jmedchem.5c01791",
+    "tags": [
+      "1176-11C6",
+      "1176",
+      "碳11示踪剂",
+      "logBB",
+      "实测值",
+      "低渗透"
+    ]
+  },
+  {
+    "id": "D06",
+    "title": "1407B-2-18F实测与计算对比",
+    "text": "1407B-2-18F是一种PET示踪剂，其实测logBB为负0.16，而分段加性公式的计算logBB为负0.7958，二者不同。该化合物拓扑极性表面积LIT_TPSA为63.32平方埃。该样例用于展示实测值与模型预测值的区别：闭式公式给出的是估计值，不能替代实验测定。",
+    "source": "实测值与计算值取自本研究 Supporting Information Table 9-12（数据未发表，暂无DOI）；原始数据集见 Su Q, et al. Journal of Medicinal Chemistry, 2026, 69(2):944-963. DOI: 10.1021/acs.jmedchem.5c01791",
+    "tags": [
+      "1407B-2-18F",
+      "1407B",
+      "示踪剂",
+      "logBB",
+      "实测值",
+      "手算样例"
+    ]
+  }
+]
